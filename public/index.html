@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dalal Street Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav><div class="wrap"><b>Dalal Street Live</b><a href="#today">Today</a><a href="#sectors">Sectors</a><a href="#news">News</a><a href="#picks">Buy / Sell</a><a href="#all">All stocks</a><a href="#about">Method</a></div></nav>
+
+<section class="band" id="today"><div class="wrap">
+  <p class="mute sm"><span class="dot" id="dot"></span><span id="status">Connecting to market data…</span> · <span id="updated"></span></p>
+  <h1 id="headline">Loading the latest NSE prices…</h1>
+  <p class="mute" id="sub">Prices refresh every two minutes while the market is open.</p>
+  <div id="err" class="err" hidden></div>
+  <div class="idx" id="idx"></div>
+  <div class="hero">
+    <div>
+      <h2>Nifty 50 trend</h2>
+      <p class="mute sm">Last 6 months of daily closes</p>
+      <div class="fig"><svg id="spark" role="img" aria-label="Nifty 50 price chart"></svg></div>
+      <h2 style="margin-top:22px">Market breadth</h2>
+      <div class="breadth" id="breadth"></div>
+      <p class="sm" id="breadthTxt"></p>
+      <div class="facts" id="macro"></div>
+    </div>
+    <div class="board">
+      <h2>Biggest Nifty 50 movers</h2>
+      <p class="mute sm">Percent change today</p>
+      <div id="movers"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="sectors"><div class="wrap">
+  <h2 id="secTitle">Sector moves</h2>
+  <p class="mute">NSE sectoral indices, percent change today</p>
+  <div class="sec" id="sec"></div>
+</div></section>
+
+<section class="band" id="news"><div class="wrap">
+  <h2>Latest market news</h2>
+  <p class="mute sm">Headlines from Economic Times, Moneycontrol and Livemint, refreshed every 10 minutes</p>
+  <div class="news" id="newslist"></div>
+</div></section>
+
+<section class="band alt" id="picks"><div class="wrap">
+  <h2>Top 10 buy and top 10 sell signals</h2>
+  <p class="mute">Every Nifty 50 stock is scored from −11 to +11 on trend, momentum, volume and relative strength. The highest scores are buy signals and the lowest are sell signals. Tap a stock to see each rule that scored it.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tb-buy" aria-selected="true">Top 10 buy</button>
+    <button role="tab" id="tb-sell" aria-selected="false">Top 10 sell</button>
+  </div>
+  <div id="pickbox"><p class="mute">Waiting for data…</p></div>
+  <div class="disc"><b>Not financial advice.</b> These signals come from a mechanical formula on price and volume only. They ignore company fundamentals, news and your personal situation, and are not advice from a SEBI-registered investment adviser. Always confirm with your own research and use a stop loss.</div>
+</div></section>
+
+<section class="band" id="all"><div class="wrap">
+  <h2>All tracked stocks</h2>
+  <div class="tools"><label for="q" class="sm mute">Search</label><input id="q" type="search" placeholder="Name, symbol or sector" autocomplete="off"></div>
+  <div class="scroll"><table class="stack" id="allt"><thead><tr>
+    <th data-k="name">Stock</th><th data-k="sector">Sector</th><th class="num" data-k="price">Price ₹</th><th class="num" data-k="changePct">Today</th><th class="num" data-k="ret20">1 month</th><th class="num" data-k="rsi">RSI</th><th class="num" data-k="score">Score</th>
+  </tr></thead><tbody></tbody></table></div>
+  <p class="sm mute">Click a column heading to sort.</p>
+</div></section>
+
+<section class="band alt" id="about"><div class="wrap">
+  <h2>How the signals work</h2>
+  <div class="rules">
+    <div><h3>Trend (up to ±5)</h3><p>Price vs its 200-day average (±2), 50-day vs 200-day average (±1), price vs 50-day average (±1), and whether the 20-day average is rising through the 50-day (±1).</p></div>
+    <div><h3>Momentum (up to ±3)</h3><p>RSI 50 to 70 scores +1; above 75 is overbought (−1); 25 to 40 is weak (−1); below 25 is oversold (+1). A fresh MACD crossover scores ±2, otherwise MACD vs its signal line scores ±1.</p></div>
+    <div><h3>Strength and volume (up to ±3)</h3><p>Beating or lagging the Nifty by more than 3 points over a month (±1), a move on 1.5x normal volume (±1), and trading near its 52-week high or low (±1).</p></div>
+    <div><h3>Stop loss and target</h3><p>The stop is 2 × ATR(14) (the stock's average daily range) from the price. The target is twice that distance, so each idea risks ₹1 to aim for ₹2.</p></div>
+  </div>
+  <p class="sm mute">Data: Yahoo Finance (prices may be delayed up to 15 minutes) and public RSS news feeds. NSE holidays are not modelled.</p>
+</div></section>
+
+<footer class="band"><div class="wrap sm mute"><p>Dalal Street Live · for information and education only · not financial advice.</p></div></footer>
+<script src="/app.js"></script>
+</body>
+</html>

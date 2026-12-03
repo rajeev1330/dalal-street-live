@@ -1,0 +1,12 @@
+{
+  "name": "dalal-street-live",
+  "version": "1.0.0",
+  "description": "Live Indian stock market dashboard with rule-based buy/sell signals",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  }
+}
