@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: dalal-street-live
+    name: niftyvibes
     runtime: node
     plan: free
     buildCommand: "echo no build step"
