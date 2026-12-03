@@ -8,7 +8,7 @@ import { fetchChart, pool } from './lib/yahoo.js';
 import { fetchNews } from './lib/news.js';
 import { scoreStock, rankPicks } from './lib/signals.js';
 import { STOCKS, INDICES, SECTORS, MACRO } from './lib/universe.js';
-import { getFundamentals, cachedFundamentals, fundamentalsStatus } from './lib/fundamentals.js';
+import { getFundamentals, cachedFundamentals, fundamentalsStatus, fxRates } from './lib/fundamentals.js';
 import { companyEvidence } from './lib/stocknews.js';
 import { refreshDelivery, deliveryFor, deliveryState } from './lib/delivery.js';
 import { explainMove, battle, radar, portfolioRisk, analystScorecard, openExpectations, signalTrackRecord, SECTOR_INDEX } from './lib/insights.js';
@@ -57,6 +57,8 @@ async function refreshPrices() {
       return { ...lite(d, s), volume: d.bars.volume.at(-1), signal: scoreStock(d.bars, bench20) };
     }).filter(Boolean);
 
+    const usd = mac[MACRO.findIndex(m => m.yahoo === 'INR=X')];
+    if (usd && !usd.error && usd.price > 50) fxRates.USD = usd.price;
     const adv = rows.filter(r => r.changePct > 0).length, dec = rows.filter(r => r.changePct < 0).length;
     const byChg = [...rows].sort((a, b) => b.changePct - a.changePct);
     const { buys, sells } = rankPicks(rows, 10);

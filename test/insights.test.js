@@ -161,3 +161,19 @@ test('offline tutor answers with glossary and real numbers', () => {
   assert.match(r2.answer, /Infosys's recent quarters: 2025-06-30: revenue ₹1,000 crore, profit ₹100 crore/);
   assert.match(r2.answer, /higher costs/);
 });
+
+test('dollar-reporting companies are converted to rupees and EPS falls back to profit / shares', () => {
+  const usd = { timeseries: { result: [
+    { meta: { type: ['annualTotalRevenue'] }, annualTotalRevenue: [{ asOfDate: '2025-03-31', currencyCode: 'USD', reportedValue: { raw: 19e9 } }, { asOfDate: '2026-03-31', currencyCode: 'USD', reportedValue: { raw: 20e9 } }] },
+    { meta: { type: ['annualNetIncome'] }, annualNetIncome: [{ asOfDate: '2026-03-31', currencyCode: 'USD', reportedValue: { raw: 3e9 } }] },
+    { meta: { type: ['annualStockholdersEquity'] }, annualStockholdersEquity: [{ asOfDate: '2026-03-31', currencyCode: 'USD', reportedValue: { raw: 12e9 } }] },
+    { meta: { type: ['annualOrdinarySharesNumber'] }, annualOrdinarySharesNumber: [{ asOfDate: '2026-03-31', reportedValue: { raw: 4e9 } }] },
+  ] } };
+  const t = parseTimeseries(usd);
+  assert.equal(t.currency, 'USD');
+  const f = deriveFundamentals(t, null, { price: 1500, sector: 'IT', fx: { USD: 90 } });
+  assert.equal(f.revenue, 1800e9); assert.equal(f.fxConverted, true);
+  assert.equal(f.epsTTM, 67.5);   // 3e9 * 90 / 4e9
+  assert.equal(f.pe, 22.2); assert.equal(f.pb, 5.6);
+  assert.equal(f.revenueGrowth, 5.3); // growth unaffected by the conversion
+});
