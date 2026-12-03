@@ -1,4 +1,4 @@
-# Dalal Street Live
+# Nifty Vibes
 
 A live Indian stock market dashboard: Nifty 50, Sensex and other indices, sector moves,
 market breadth, top gainers and losers, latest market news, and **top 10 buy / top 10 sell
@@ -6,7 +6,7 @@ signals** with the reasoning behind each pick.
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/rajeev1330/dalal-street-live)
 
-> Not financial advice. Signals are mechanical rules on price and volume only.
+> Not financial advice. Not affiliated with NSE, BSE or NSE Indices Ltd. Signals are mechanical rules on price and volume only.
 
 ## Run it
 

@@ -28,7 +28,7 @@ function renderTop(d) {
   $('breadthTxt').innerHTML = `<span class="up"><b>${b.adv}</b> up</span> · <span class="dn"><b>${b.dec}</b> down</span> · ${b.total - b.adv - b.dec} unchanged`;
   $('macro').innerHTML = d.macro.map(m => `<div><div class="sm mute">${esc(m.name)}</div><div class="v">${esc(m.unit)}${fmt(m.price)}</div><div class="sm ${cls(m.changePct)}">${sg(m.changePct)}</div></div>`).join('');
   const mx = Math.max(0.5, ...d.gainers.map(g => Math.abs(g.changePct)), ...d.losers.map(g => Math.abs(g.changePct)));
-  const mb = (r, side) => !r ? '<div></div>' : `<div class="bar ${side}">${side === 'l' ? `<span>${esc(r.name)} ${sg(r.changePct)}</span>` : ''}<div class="b" style="width:${Math.abs(r.changePct) / mx * 40}%"></div>${side === 'r' ? `<span>${sg(r.changePct)} ${esc(r.name)}</span>` : ''}</div>`;
+  const mb = (r, side) => !r ? '<div></div>' : `<div class="bar ${side}"><span>${side === 'l' ? `${esc(r.name)} <b>${sg(r.changePct)}</b>` : `<b>${sg(r.changePct)}</b> ${esc(r.name)}`}</span><div class="b" style="width:${Math.max(4, Math.abs(r.changePct) / mx * 100)}%"></div></div>`;
   const L = d.losers.filter(r => r.changePct < 0), G = d.gainers.filter(r => r.changePct > 0);
   let rows = '<div class="mv sm mute"><div style="text-align:right">Losers</div><div>Gainers</div></div>';
   for (let i = 0; i < Math.max(L.length, G.length); i++) rows += `<div class="mv">${mb(L[i], 'l')}${mb(G[i], 'r')}</div>`;

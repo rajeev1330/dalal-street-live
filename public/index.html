@@ -3,18 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dalal Street Live</title>
+<title>Nifty Vibes · Live Indian stock market</title>
+<meta name="description" content="Live Nifty and Sensex, sector moves, market news and top 10 buy/sell signals with the reasons behind every pick.">
+<meta name="theme-color" content="#0b0b10">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23c6ff3d'/><path d='M6 22l6-6 4 4 9-10' fill='none' stroke='%230b0b10' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='25' cy='10' r='2.6' fill='%230b0b10'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<nav><div class="wrap"><b>Dalal Street Live</b><a href="#today">Today</a><a href="#sectors">Sectors</a><a href="#news">News</a><a href="#picks">Buy / Sell</a><a href="#all">All stocks</a><a href="#about">Method</a></div></nav>
+<nav><div class="wrap"><a class="brand" href="#today" aria-label="Nifty Vibes home"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c6ff3d"/><path d="M6 22l6-6 4 4 9-10" fill="none" stroke="#0b0b10" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="10" r="2.6" fill="#0b0b10"/></svg><span>nifty<em>vibes</em></span></a><a href="#today">Today</a><a href="#sectors">Sectors</a><a href="#news">News</a><a href="#picks" class="cta">Buy / Sell</a><a href="#all">All stocks</a><a href="#about">Method</a></div></nav>
 
 <section class="band" id="today"><div class="wrap">
   <p class="mute sm"><span class="dot" id="dot"></span><span id="status">Connecting to market data…</span> · <span id="updated"></span></p>
   <h1 id="headline">Loading the latest NSE prices…</h1>
-  <p class="mute" id="sub">Prices refresh every two minutes while the market is open.</p>
+  <p class="mute" id="sub">Live prices, every two minutes while the market is open.</p>
   <div id="err" class="err" hidden></div>
   <div class="idx" id="idx"></div>
   <div class="hero">
@@ -22,7 +25,7 @@
       <h2>Nifty 50 trend</h2>
       <p class="mute sm">Last 6 months of daily closes</p>
       <div class="fig"><svg id="spark" role="img" aria-label="Nifty 50 price chart"></svg></div>
-      <h2 style="margin-top:22px">Market breadth</h2>
+      <h2 style="margin-top:22px">Vibe check: market breadth</h2>
       <div class="breadth" id="breadth"></div>
       <p class="sm" id="breadthTxt"></p>
       <div class="facts" id="macro"></div>
@@ -42,13 +45,13 @@
 </div></section>
 
 <section class="band" id="news"><div class="wrap">
-  <h2>Latest market news</h2>
+  <h2>The tea: latest market news</h2>
   <p class="mute sm">Headlines from Economic Times, Moneycontrol and Livemint, refreshed every 10 minutes</p>
   <div class="news" id="newslist"></div>
 </div></section>
 
 <section class="band alt" id="picks"><div class="wrap">
-  <h2>Top 10 buy and top 10 sell signals</h2>
+  <h2>Top 10 buys and top 10 sells, with receipts</h2>
   <p class="mute">Every Nifty 50 stock is scored from −11 to +11 on trend, momentum, volume and relative strength. The highest scores are buy signals and the lowest are sell signals. Tap a stock to see each rule that scored it.</p>
   <div class="tabs" role="tablist">
     <button role="tab" id="tb-buy" aria-selected="true">Top 10 buy</button>
@@ -68,7 +71,7 @@
 </div></section>
 
 <section class="band alt" id="about"><div class="wrap">
-  <h2>How the signals work</h2>
+  <h2>How the signals work (no black box)</h2>
   <div class="rules">
     <div><h3>Trend (up to ±5)</h3><p>Price vs its 200-day average (±2), 50-day vs 200-day average (±1), price vs 50-day average (±1), and whether the 20-day average is rising through the 50-day (±1).</p></div>
     <div><h3>Momentum (up to ±3)</h3><p>RSI 50 to 70 scores +1; above 75 is overbought (−1); 25 to 40 is weak (−1); below 25 is oversold (+1). A fresh MACD crossover scores ±2, otherwise MACD vs its signal line scores ±1.</p></div>
@@ -78,7 +81,7 @@
   <p class="sm mute">Data: Yahoo Finance (prices may be delayed up to 15 minutes) and public RSS news feeds. NSE holidays are not modelled.</p>
 </div></section>
 
-<footer class="band"><div class="wrap sm mute"><p>Dalal Street Live · for information and education only · not financial advice.</p></div></footer>
+<footer class="band"><div class="wrap sm mute"><p class="brand foot"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c6ff3d"/><path d="M6 22l6-6 4 4 9-10" fill="none" stroke="#0b0b10" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="10" r="2.6" fill="#0b0b10"/></svg><span>nifty<em>vibes</em></span></p><p>Markets, minus the jargon. For information and education only, not financial advice.</p><p>Not affiliated with NSE, BSE or NSE Indices Ltd. NIFTY and Nifty 50 are trademarks of NSE Indices Limited; Sensex is a trademark of Asia Index Pvt Ltd.</p></div></footer>
 <script src="/app.js"></script>
 </body>
 </html>
