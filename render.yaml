@@ -3,9 +3,11 @@ services:
     name: niftyvibes
     runtime: node
     plan: free
-    buildCommand: "echo no build step"
+    buildCommand: npm install --omit=dev
     startCommand: node server.js
     healthCheckPath: /api/health
     envVars:
       - key: NODE_VERSION
         value: "22"
+      - key: ANTHROPIC_API_KEY
+        sync: false

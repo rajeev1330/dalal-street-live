@@ -24,13 +24,13 @@
 <meta name="twitter:title" content="Nifty Vibes · Live Indian stock market and top 10 picks">
 <meta name="twitter:description" content="Live Nifty 50 and Sensex, sector moves, market news and top 10 buy and sell signals with the reasons.">
 <meta name="twitter:image" content="https://niftyvibes.onrender.com/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://niftyvibes.onrender.com/#website", "url": "https://niftyvibes.onrender.com/", "name": "Nifty Vibes", "alternateName": ["NiftyVibes", "niftyvibes"], "description": "Live Indian stock market dashboard with top 10 buy and sell signals.", "inLanguage": "en-IN", "publisher": {"@id": "https://niftyvibes.onrender.com/#org"}}, {"@type": "Organization", "@id": "https://niftyvibes.onrender.com/#org", "name": "Nifty Vibes", "url": "https://niftyvibes.onrender.com/", "logo": "https://niftyvibes.onrender.com/icon-512.png", "sameAs": ["https://github.com/rajeev1330/dalal-street-live"]}, {"@type": "WebPage", "@id": "https://niftyvibes.onrender.com/#page", "url": "https://niftyvibes.onrender.com/", "name": "Nifty Vibes · Live Nifty 50, Sensex and Top 10 Stock Picks", "isPartOf": {"@id": "https://niftyvibes.onrender.com/#website"}, "about": "Indian stock market, NSE, BSE, Nifty 50, Sensex"}]}</script><rect width='32' height='32' rx='9' fill='%23c6ff3d'/><path d='M6 22l6-6 4 4 9-10' fill='none' stroke='%230b0b10' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='25' cy='10' r='2.6' fill='%230b0b10'/></svg>">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://niftyvibes.onrender.com/#website", "url": "https://niftyvibes.onrender.com/", "name": "Nifty Vibes", "alternateName": ["NiftyVibes", "niftyvibes"], "description": "Live Indian stock market dashboard with top 10 buy and sell signals.", "inLanguage": "en-IN", "publisher": {"@id": "https://niftyvibes.onrender.com/#org"}}, {"@type": "Organization", "@id": "https://niftyvibes.onrender.com/#org", "name": "Nifty Vibes", "url": "https://niftyvibes.onrender.com/", "logo": "https://niftyvibes.onrender.com/icon-512.png", "sameAs": ["https://github.com/rajeev1330/dalal-street-live"]}, {"@type": "WebPage", "@id": "https://niftyvibes.onrender.com/#page", "url": "https://niftyvibes.onrender.com/", "name": "Nifty Vibes · Live Nifty 50, Sensex and Top 10 Stock Picks", "isPartOf": {"@id": "https://niftyvibes.onrender.com/#website"}, "about": "Indian stock market, NSE, BSE, Nifty 50, Sensex"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<nav><div class="wrap"><a class="brand" href="#today" aria-label="Nifty Vibes home"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c6ff3d"/><path d="M6 22l6-6 4 4 9-10" fill="none" stroke="#0b0b10" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="10" r="2.6" fill="#0b0b10"/></svg><span>nifty<em>vibes</em></span></a><a href="#today">Today</a><a href="#sectors">Sectors</a><a href="#news">News</a><a href="#picks" class="cta">Buy / Sell</a><a href="#all">All stocks</a><a href="#about">Method</a></div></nav>
+<nav><div class="wrap"><a class="brand" href="#today" aria-label="Nifty Vibes home"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c6ff3d"/><path d="M6 22l6-6 4 4 9-10" fill="none" stroke="#0b0b10" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="10" r="2.6" fill="#0b0b10"/></svg><span>nifty<em>vibes</em></span></a><a href="#today">Today</a><a href="#why">Why moving</a><a href="#sectors">Sectors</a><a href="#news">News</a><a href="#picks" class="cta">Buy / Sell</a><a href="#radar">Radar</a><a href="#battle">Battle</a><a href="#portfolio">Portfolio</a><a href="#reality">Reality check</a><a href="#tutor">Ask AI</a><a href="#all">All stocks</a><a href="#about">Method</a></div></nav>
 
 <section class="band" id="today"><div class="wrap">
   <p class="mute sm"><span class="dot" id="dot"></span><span id="status">Connecting to market data…</span> · <span id="updated"></span></p>
@@ -56,19 +56,28 @@
   </div>
 </div></section>
 
-<section class="band alt" id="sectors"><div class="wrap">
+
+<section class="band alt" id="why"><div class="wrap">
+  <h2>Why is it moving?</h2>
+  <p class="mute">Pick a stock to see what happened, whether the sector and market moved too, whether volume backs the move, and which news is confirmed versus speculation.</p>
+  <div class="tools"><label for="whySel" class="sm mute">Stock</label><select id="whySel" class="sel"></select></div>
+  <div class="chips" id="whyChips" aria-label="Today's biggest movers"></div>
+  <div id="whyOut" class="out" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="sectors"><div class="wrap">
   <h2 id="secTitle">Sector moves</h2>
   <p class="mute">NSE sectoral indices, percent change today</p>
   <div class="sec" id="sec"></div>
 </div></section>
 
-<section class="band" id="news"><div class="wrap">
+<section class="band alt" id="news"><div class="wrap">
   <h2>The tea: latest market news</h2>
   <p class="mute sm">Headlines from Economic Times, Moneycontrol and Livemint, refreshed every 10 minutes</p>
   <div class="news" id="newslist"></div>
 </div></section>
 
-<section class="band alt" id="picks"><div class="wrap">
+<section class="band" id="picks"><div class="wrap">
   <h2>Top 10 buys and top 10 sells, with receipts</h2>
   <p class="mute">Every Nifty 50 stock is scored from −11 to +11 on trend, momentum, volume and relative strength. The highest scores are buy signals and the lowest are sell signals. Tap a stock to see each rule that scored it.</p>
   <div class="tabs" role="tablist">
@@ -79,13 +88,61 @@
   <div class="disc"><b>Not financial advice.</b> These signals come from a mechanical formula on price and volume only. They ignore company fundamentals, news and your personal situation, and are not advice from a SEBI-registered investment adviser. Always confirm with your own research and use a stop loss.</div>
 </div></section>
 
+
+<section class="band alt" id="radar"><div class="wrap">
+  <h2>Opportunity radar</h2>
+  <p class="mute">The radar scans every Nifty 50 stock and sector so you don't have to. It flags things worth a closer look. It doesn't tell you to buy anything.</p>
+  <div class="grid4" id="radarOut"><p class="mute">Scanning…</p></div>
+</div></section>
+
+<section class="band" id="battle"><div class="wrap">
+  <h2>Stock battle</h2>
+  <p class="mute">Put two companies head to head on growth, cash, debt, valuation, ownership and risk, with the reason behind every round.</p>
+  <div class="tools wrapf"><select id="batA" class="sel" aria-label="First stock"></select><span class="vs">vs</span><select id="batB" class="sel" aria-label="Second stock"></select><button id="batGo" class="btn">Fight</button></div>
+  <div id="batOut" class="out" aria-live="polite"></div>
+</div></section>
+
+<section class="band alt" id="portfolio"><div class="wrap">
+  <h2>Portfolio risk check</h2>
+  <p class="mute">Profit and loss is only half the story. Add your Nifty 50 holdings to see concentration, sector overlap, debt exposure and how this mix behaved when the market fell. Your holdings are saved only in this browser.</p>
+  <div id="pfRows" class="pfrows"></div>
+  <div class="tools wrapf"><button id="pfAdd" class="btn ghost">+ Add stock</button><button id="pfGo" class="btn">Check my risk</button></div>
+  <div id="pfOut" class="out" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="reality"><div class="wrap">
+  <h2>Prediction vs reality</h2>
+  <p class="mute">Forecasts are easy; being right is hard. Here we track what analysts expected against what companies actually reported, and hold our own buy and sell signals to account too.</p>
+  <div id="realOut" class="out"><p class="mute">Loading…</p></div>
+</div></section>
+
+<section class="band alt" id="tutor"><div class="wrap">
+  <h2>Ask the stock market tutor</h2>
+  <p class="mute">Ask anything, from "What is a PE ratio?" to "Why did this company's profit fall?". Pick a stock and answers use its actual numbers.</p>
+  <div class="tools wrapf"><select id="tuSel" class="sel" aria-label="Stock for the question"></select></div>
+  <form id="tuForm" class="ask"><label for="tuQ" class="vh">Your question</label><input id="tuQ" type="text" maxlength="600" placeholder="Explain this quarterly result like I'm a beginner" autocomplete="off"><button class="btn">Ask</button></form>
+  <div class="chips" id="tuChips"></div>
+  <div id="tuOut" class="out" aria-live="polite"></div>
+
+  <h2 style="margin-top:40px">AI annual report reader</h2>
+  <p class="mute">Upload an annual report or earnings call transcript (PDF). The AI pulls out revenue and profit changes, debt concerns, management's promises and risks, and links every claim to the page it came from. Add last year's report too and it checks promises against results.</p>
+  <form id="rpForm" class="upl">
+    <label>Latest report or transcript (PDF) <input type="file" id="rpA" accept="application/pdf" required></label>
+    <label>Earlier report, optional <input type="file" id="rpB" accept="application/pdf"></label>
+    <button class="btn">Read it for me</button>
+  </form>
+  <p class="sm mute">Up to 20 MB in total. Files go to our server and to Anthropic's Claude to be analysed, and are not stored.</p>
+  <div id="rpOut" class="out" aria-live="polite"></div>
+  <div class="disc"><b>Not investment advice.</b> The tutor, report reader, radar and battle explain data; they do not recommend buying or selling. AI can make mistakes, so check important numbers against the original document. Nifty Vibes is not a SEBI-registered investment adviser.</div>
+</div></section>
+
 <section class="band" id="all"><div class="wrap">
   <h2>All tracked stocks</h2>
   <div class="tools"><label for="q" class="sm mute">Search</label><input id="q" type="search" placeholder="Name, symbol or sector" autocomplete="off"></div>
   <div class="scroll"><table class="stack" id="allt"><thead><tr>
     <th data-k="name">Stock</th><th data-k="sector">Sector</th><th class="num" data-k="price">Price ₹</th><th class="num" data-k="changePct">Today</th><th class="num" data-k="ret20">1 month</th><th class="num" data-k="rsi">RSI</th><th class="num" data-k="score">Score</th>
   </tr></thead><tbody></tbody></table></div>
-  <p class="sm mute">Click a column heading to sort.</p>
+  <p class="sm mute">Click a column heading to sort. Click a stock to see why it is moving.</p>
 </div></section>
 
 <section class="band alt" id="about"><div class="wrap">
@@ -103,5 +160,6 @@
 
 <footer class="band"><div class="wrap sm mute"><p class="brand foot"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c6ff3d"/><path d="M6 22l6-6 4 4 9-10" fill="none" stroke="#0b0b10" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="10" r="2.6" fill="#0b0b10"/></svg><span>nifty<em>vibes</em></span></p><p>Markets, minus the jargon. For information and education only, not financial advice.</p><p>Not affiliated with NSE, BSE or NSE Indices Ltd. NIFTY and Nifty 50 are trademarks of NSE Indices Limited; Sensex is a trademark of Asia Index Pvt Ltd.</p></div></footer>
 <script src="/app.js"></script>
+<script src="/features.js"></script>
 </body>
 </html>
