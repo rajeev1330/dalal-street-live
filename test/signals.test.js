@@ -69,3 +69,13 @@ test('market hours in IST', () => {
   assert.equal(marketStatus(new Date('2026-12-03T10:30:00Z')).open, false);  // Thu 16:00 IST
   assert.equal(marketStatus(new Date('2026-12-05T05:00:00Z')).open, false);  // Saturday
 });
+
+test('renderIndex puts real numbers and picks into the HTML, escaped', async () => {
+  const { renderIndex } = await import('../server.js');
+  const html = '<h1><!--SSR_HEADLINE-->x<!--/SSR_HEADLINE--></h1><div><!--SSR_PICKS-->y<!--/SSR_PICKS--></div>';
+  const pick = { name: 'A<b>', sym: 'A', price: 10, signal: { score: 5, reasons: [{ text: 'up' }] } };
+  const out = renderIndex(html, { indices: [{ key: 'nifty', price: 25575.55, changePct: -0.37 }], buys: [pick], sells: [] });
+  assert.match(out, /Nifty 50 down 0\.37% at 25,575\.55 today/);
+  assert.match(out, /A&lt;b&gt;/);
+  assert.equal(renderIndex(html, null), html);
+});

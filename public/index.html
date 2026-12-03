@@ -3,10 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nifty Vibes · Live Indian stock market</title>
-<meta name="description" content="Live Nifty and Sensex, sector moves, market news and top 10 buy/sell signals with the reasons behind every pick.">
+<title>Nifty Vibes · Live Nifty 50, Sensex and Top 10 Stock Picks</title>
+<meta name="description" content="Nifty Vibes is a free live Indian stock market dashboard: Nifty 50 and Sensex prices, sector moves, market news and top 10 buy and sell signals with the reasons behind every pick.">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0b0b10">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23c6ff3d'/><path d='M6 22l6-6 4 4 9-10' fill='none' stroke='%230b0b10' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='25' cy='10' r='2.6' fill='%230b0b10'/></svg>">
+<link rel="canonical" href="https://niftyvibes.onrender.com/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nifty Vibes">
+<meta property="og:title" content="Nifty Vibes · Live Indian stock market and top 10 picks">
+<meta property="og:description" content="Live Nifty 50 and Sensex, sector moves, market news and top 10 buy and sell signals with the reasons.">
+<meta property="og:url" content="https://niftyvibes.onrender.com/">
+<meta property="og:image" content="https://niftyvibes.onrender.com/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nifty Vibes · Live Indian stock market and top 10 picks">
+<meta name="twitter:description" content="Live Nifty 50 and Sensex, sector moves, market news and top 10 buy and sell signals with the reasons.">
+<meta name="twitter:image" content="https://niftyvibes.onrender.com/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://niftyvibes.onrender.com/#website", "url": "https://niftyvibes.onrender.com/", "name": "Nifty Vibes", "alternateName": ["NiftyVibes", "niftyvibes"], "description": "Live Indian stock market dashboard with top 10 buy and sell signals.", "inLanguage": "en-IN", "publisher": {"@id": "https://niftyvibes.onrender.com/#org"}}, {"@type": "Organization", "@id": "https://niftyvibes.onrender.com/#org", "name": "Nifty Vibes", "url": "https://niftyvibes.onrender.com/", "logo": "https://niftyvibes.onrender.com/icon-512.png", "sameAs": ["https://github.com/rajeev1330/dalal-street-live"]}, {"@type": "WebPage", "@id": "https://niftyvibes.onrender.com/#page", "url": "https://niftyvibes.onrender.com/", "name": "Nifty Vibes · Live Nifty 50, Sensex and Top 10 Stock Picks", "isPartOf": {"@id": "https://niftyvibes.onrender.com/#website"}, "about": "Indian stock market, NSE, BSE, Nifty 50, Sensex"}]}</script><rect width='32' height='32' rx='9' fill='%23c6ff3d'/><path d='M6 22l6-6 4 4 9-10' fill='none' stroke='%230b0b10' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='25' cy='10' r='2.6' fill='%230b0b10'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
@@ -16,7 +34,7 @@
 
 <section class="band" id="today"><div class="wrap">
   <p class="mute sm"><span class="dot" id="dot"></span><span id="status">Connecting to market data…</span> · <span id="updated"></span></p>
-  <h1 id="headline">Loading the latest NSE prices…</h1>
+  <h1 id="headline"><!--SSR_HEADLINE-->Nifty Vibes: live Indian stock market today<!--/SSR_HEADLINE--></h1>
   <p class="mute" id="sub">Live prices, every two minutes while the market is open.</p>
   <div id="err" class="err" hidden></div>
   <div class="idx" id="idx"></div>
@@ -57,7 +75,7 @@
     <button role="tab" id="tb-buy" aria-selected="true">Top 10 buy</button>
     <button role="tab" id="tb-sell" aria-selected="false">Top 10 sell</button>
   </div>
-  <div id="pickbox"><p class="mute">Waiting for data…</p></div>
+  <div id="pickbox"><!--SSR_PICKS--><p class="mute">Loading today's picks…</p><!--/SSR_PICKS--></div>
   <div class="disc"><b>Not financial advice.</b> These signals come from a mechanical formula on price and volume only. They ignore company fundamentals, news and your personal situation, and are not advice from a SEBI-registered investment adviser. Always confirm with your own research and use a stop loss.</div>
 </div></section>
 
@@ -71,6 +89,8 @@
 </div></section>
 
 <section class="band alt" id="about"><div class="wrap">
+  <h2>What is Nifty Vibes?</h2>
+  <p>Nifty Vibes is a free, live Indian stock market dashboard. It tracks the Nifty 50, Sensex, Nifty Bank, India VIX and NSE sector indices through the trading day, pulls the latest market news, and ranks every Nifty 50 stock into a top 10 buy list and a top 10 sell list using clear technical rules. Each pick shows its score, target, stop loss and the reasons behind it.</p>
   <h2>How the signals work (no black box)</h2>
   <div class="rules">
     <div><h3>Trend (up to ±5)</h3><p>Price vs its 200-day average (±2), 50-day vs 200-day average (±1), price vs 50-day average (±1), and whether the 20-day average is rising through the 50-day (±1).</p></div>
